@@ -1,36 +1,33 @@
-import 'package:expense_manager/expense_provider.dart';
+import '../providers/timeentry_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'model.dart';
+import '../models/model.dart';
 
-class ExpenseEntryScreen extends StatefulWidget {
-  final Expense? expense;
+class TimeEntryScreen extends StatefulWidget {
+  final TimeEntry? timeEntry;
 
-  const ExpenseEntryScreen({Key? key, this.expense}): super(key:key);
+  const TimeEntryScreen({Key? key, this.timeEntry}): super(key:key);
 
   @override
-  _ExpenseEntryForm createState() => _ExpenseEntryForm();
+  _TimeEntryForm createState() => _TimeEntryForm();
 }
 
-class _ExpenseEntryForm extends State<ExpenseEntryScreen>{
+class _TimeEntryForm extends State<TimeEntryScreen>{
   final TextEditingController _amount = TextEditingController();
   final TextEditingController _categoryIdController = TextEditingController();
   final TextEditingController _payeeController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
   final TextEditingController _dateController = TextEditingController();
-  final TextEditingController _tagController = TextEditingController();
+
 
   @override
   void initState(){
     super.initState();
-    if (widget.expense != null) {
-      _amount.text = widget.expense!.amount.toString();
-      _categoryIdController.text = widget.expense!.category.name;
-      _payeeController.text = widget.expense!.category.name;
-      _noteController.text = widget.expense!.category.name;
-      _dateController.text = widget.expense!.category.name;
-      _tagController.text = widget.expense!.category.name;
+    if (widget.timeEntry != null) {
+      _noteController.text = widget.timeEntry!.notes;
+      _dateController.text = widget.timeEntry!.date;
+
     }
   }
 
@@ -40,8 +37,8 @@ class _ExpenseEntryForm extends State<ExpenseEntryScreen>{
     super.dispose();
   }
 
-  void _saveExpense(BuildContext context) {
-    final expense = Expense(
+  void _saveTimeEntry(BuildContext context) {
+    final timeEntry = TimeEntry(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       amount: double.parse(_amount.text),
       category: _categoryIdController.text,
@@ -51,14 +48,14 @@ class _ExpenseEntryForm extends State<ExpenseEntryScreen>{
       tags: _tagController.text,
     );
 
-    Provider.of<ExpenseProvider>(context, listen: false).addExpense(expense);
+    Provider.of<TimeEntryProvider>(context, listen: false).addTimeEntry(timeEntry);
     Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context){
     return(
-      Scaffold(appBar: AppBar(title: Text('Expense Entry'),),
+      Scaffold(appBar: AppBar(title: Text('TimeEntry Entry'),),
                 body: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -91,8 +88,8 @@ class _ExpenseEntryForm extends State<ExpenseEntryScreen>{
                       ),
                       SizedBox(height: 20),
                       ElevatedButton(
-                        onPressed: () => _saveExpense(context),
-                        child: Text('Save Expense'),
+                        onPressed: () => _saveTimeEntry(context),
+                        child: Text('Save Entry'),
                       ),
                     ],
                   ),
